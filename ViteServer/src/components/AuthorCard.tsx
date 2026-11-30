@@ -54,7 +54,7 @@ const AuthorCard = ({ author }: AuthorCardProps) => {
             type="button"
             className="btn btn-primary w-full hover:btn-secondary"
             onClick={() => {
-              navigate({
+              void navigate({
                 to: "/user/authors/$id",
                 params: { id: author.author_id.toString() },
               });

@@ -36,8 +36,7 @@ const Home: FC = () => {
     {
       icon: <FaSearch className="w-8 h-8" />,
       title: "Smart Search",
-      description:
-        "Find exactly what you need with our intelligent search system",
+      description: "Find exactly what you need with our intelligent search system",
     },
     {
       icon: <FaClock className="w-8 h-8" />,
@@ -91,26 +90,17 @@ const Home: FC = () => {
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1 gap-1">
               <li>
-                <a
-                  href="#About"
-                  className="hover:text-primary transition-colors"
-                >
+                <a href="#About" className="hover:text-primary transition-colors">
                   About
                 </a>
               </li>
               <li>
-                <a
-                  href="#Features"
-                  className="hover:text-primary transition-colors"
-                >
+                <a href="#Features" className="hover:text-primary transition-colors">
                   Features
                 </a>
               </li>
               <li>
-                <a
-                  href="#Contacts"
-                  className="hover:text-primary transition-colors"
-                >
+                <a href="#Contacts" className="hover:text-primary transition-colors">
                   Contacts
                 </a>
               </li>
@@ -121,7 +111,7 @@ const Home: FC = () => {
             <RippleButton
               className="btn btn-ghost btn-sm sm:btn-md"
               onClick={() => {
-                navigate({ to: "/login" });
+                void navigate({ to: "/login" });
               }}
             >
               Sign In
@@ -158,9 +148,7 @@ const Home: FC = () => {
                     </div>
                     <div>
                       <p className="font-bold">Reading Progress</p>
-                      <p className="text-sm text-base-content/70">
-                        Track your journey
-                      </p>
+                      <p className="text-sm text-base-content/70">Track your journey</p>
                     </div>
                   </div>
                 </div>
@@ -184,9 +172,8 @@ const Home: FC = () => {
               </h1>
 
               <p className="text-lg lg:text-xl text-base-content/70 mb-8 max-w-2xl">
-                Discover, borrow, and enjoy thousands of books from the comfort
-                of your home. Join CityLibrary today and embark on your reading
-                adventure.
+                Discover, borrow, and enjoy thousands of books from the comfort of your home. Join
+                CityLibrary today and embark on your reading adventure.
               </p>
 
               {/* CTA Buttons */}
@@ -200,16 +187,9 @@ const Home: FC = () => {
               {/* Quick Stats */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto lg:mx-0">
                 {stats.map((stat, index) => (
-                  <div
-                    key={`stat[${index}]`}
-                    className="text-center lg:text-left"
-                  >
-                    <div className="text-2xl sm:text-3xl font-bold text-accent">
-                      {stat.number}
-                    </div>
-                    <div className="text-xs sm:text-sm text-base-content/60">
-                      {stat.label}
-                    </div>
+                  <div key={`stat[${index}]`} className="text-center lg:text-left">
+                    <div className="text-2xl sm:text-3xl font-bold text-accent">{stat.number}</div>
+                    <div className="text-xs sm:text-sm text-base-content/60">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -232,8 +212,8 @@ const Home: FC = () => {
                 Why Choose <span className="text-accent">CityLibrary?</span>
               </h2>
               <p className="text-lg text-base-content/70 max-w-2xl mx-auto">
-                Experience the future of library management with features
-                designed for modern readers
+                Experience the future of library management with features designed for modern
+                readers
               </p>
             </div>
 
@@ -248,9 +228,7 @@ const Home: FC = () => {
                       {feature.icon}
                     </div>
                     <h3 className="card-title text-xl mb-2">{feature.title}</h3>
-                    <p className="text-base-content/70">
-                      {feature.description}
-                    </p>
+                    <p className="text-base-content/70">{feature.description}</p>
                   </div>
                 </div>
               ))}
@@ -273,8 +251,7 @@ const Home: FC = () => {
                   Ready to Start Reading?
                 </h2>
                 <p className="text-lg lg:text-xl opacity-90 mb-8 max-w-2xl">
-                  Join thousands of book lovers and get instant access to our
-                  entire collection
+                  Join thousands of book lovers and get instant access to our entire collection
                 </p>
                 <div className="card-actions">
                   <RippleButton

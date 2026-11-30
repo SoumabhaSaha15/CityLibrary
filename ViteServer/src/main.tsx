@@ -9,10 +9,7 @@ import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persi
 const persister = createAsyncStoragePersister({ storage: window.localStorage });
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <ToastProvider>
-    <PersistQueryClientProvider
-      client={queryClient}
-      persistOptions={{ persister }}
-    >
+    <PersistQueryClientProvider client={queryClient} persistOptions={{ persister }}>
       <App />
     </PersistQueryClientProvider>
   </ToastProvider>,

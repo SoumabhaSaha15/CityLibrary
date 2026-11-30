@@ -8,11 +8,13 @@ import {
 } from "@/validators/book";
 
 const bookQuery = async (query: BookQuery) => {
-  const response: AxiosResponse<PartialBookPaginated> =
-    await base.get<PartialBookPaginated>("/books", {
+  const response: AxiosResponse<PartialBookPaginated> = await base.get<PartialBookPaginated>(
+    "/books",
+    {
       params: query,
       schema: PartialBookPaginatedSchema,
-    });
+    },
+  );
   return response.data;
 };
 

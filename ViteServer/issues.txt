@@ -1,0 +1,2 @@
+src/components/RippleButton.tsx:19:12: error react(immutability): This value cannot be modified help: Modifying a value returned from a hook is not allowed. Consider moving the modification into the hook where the value is constructed
+src/components/RippleButton.tsx:19:12: error react(immutability): Cannot modify local variables after render completes help: This argument is a function which may reassign or mutate `rippleRef` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead

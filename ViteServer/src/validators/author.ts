@@ -21,9 +21,7 @@ export const PartialAuthorSchema = AuthorSchema.pick({
 export const PartialAuthorPaginatedSchema = pageSchema.extend({
   results: z.array(PartialAuthorSchema).max(10),
 });
-export type PartialAuthorPaginated = z.infer<
-  typeof PartialAuthorPaginatedSchema
->;
+export type PartialAuthorPaginated = z.infer<typeof PartialAuthorPaginatedSchema>;
 export type Author = z.infer<typeof AuthorSchema>;
 export type PartialAuthor = z.infer<typeof PartialAuthorSchema>;
 

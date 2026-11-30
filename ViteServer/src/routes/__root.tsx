@@ -18,7 +18,9 @@ export const Route = createRootRouteWithContext<{
 function RootComponent() {
   return (
     <>
+      {/* <PageTransition> */}
       <Outlet />
+      {/* </PageTransition> */}
       <TanStackDevtools
         plugins={[
           {

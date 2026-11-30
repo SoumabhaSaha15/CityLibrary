@@ -4,9 +4,7 @@ import authorQueryOptionsById from "@/hooks/fetchAuthorById";
 export const Route = createFileRoute("/user/authors/$id")({
   component: RouteComponent,
   loader: async ({ context: { queryClient }, params }) =>
-    await queryClient.ensureQueryData(
-      authorQueryOptionsById(Number(params.id)),
-    ),
+    await queryClient.ensureQueryData(authorQueryOptionsById(Number(params.id))),
 });
 
 function RouteComponent() {
@@ -53,15 +51,11 @@ function RouteComponent() {
             {/* Quick Stats */}
             <div className="flex flex-wrap gap-2 mb-6">
               <span className="badge badge-primary">{data.nationality}</span>
-              <span className="badge badge-secondary">
-                {getGenderLabel(data.gender)}
-              </span>
+              <span className="badge badge-secondary">{getGenderLabel(data.gender)}</span>
             </div>
 
             {/* Description */}
-            <p className="text-lg leading-relaxed mb-8 max-w-full">
-              {data.author_description}
-            </p>
+            <p className="text-lg leading-relaxed mb-8 max-w-full">{data.author_description}</p>
 
             {/* Metadata */}
             <div className="grid grid-cols-2 gap-6 mb-8 text-sm font-medium">

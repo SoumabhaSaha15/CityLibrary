@@ -2,7 +2,7 @@
 
 <details>
   <summary>Authentication Views</summary>
-  
+
   <details>
     <summary>Login Page</summary>
     <img src="./../images/city-library-login-page.png" alt="City Library Login Page" />
@@ -24,7 +24,7 @@
 
 <details>
   <summary>Book Views</summary>
-  
+
   <details>
     <summary>Book List</summary>
     <img src="./../images/city-library-book-list-page.png" alt="City Library Book List Page" />
@@ -40,7 +40,7 @@
 
 <details>
   <summary>Author Views</summary>
-  
+
   <details>
     <summary>Author List</summary>
     <img src="./../images/city-library-author-list-page.png" alt="City Library Author List Page" />
@@ -56,7 +56,7 @@
 
 <details>
   <summary>Borrow Management</summary>
-  
+
   <details>
     <summary>Borrow List</summary>
     <img src="./../images/city-library-borrow-list-page.png" alt="City Library Borrow List Page" />
@@ -72,7 +72,7 @@
 
 <details>
   <summary>User Profile Views</summary>
-  
+
   <details>
     <summary>User Details (Text Format)</summary>
     <img src="./../images/city-library-user-details-text-page.png" alt="City Library User Details Text Page" />

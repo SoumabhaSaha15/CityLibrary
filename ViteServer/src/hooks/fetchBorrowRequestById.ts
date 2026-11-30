@@ -4,12 +4,9 @@ import type { AxiosResponse } from "axios";
 import { queryOptions } from "@tanstack/react-query";
 import { BorrowSchema, type Borrow } from "@/validators/borrow";
 const borrowQueryById = async (id: string) => {
-  const response: AxiosResponse<Borrow> = await base.get<Borrow>(
-    `/borrows/${id}`,
-    {
-      schema: BorrowSchema,
-    },
-  );
+  const response: AxiosResponse<Borrow> = await base.get<Borrow>(`/borrows/${id}`, {
+    schema: BorrowSchema,
+  });
   return response.data;
 };
 

@@ -4,12 +4,9 @@ import { queryOptions } from "@tanstack/react-query";
 import { AuthorSchema, type Author } from "@/validators/author";
 
 const authorQueryById = async (id: number) => {
-  const response: AxiosResponse<Author> = await base.get<Author>(
-    `/authors/${id}`,
-    {
-      schema: AuthorSchema,
-    },
-  );
+  const response: AxiosResponse<Author> = await base.get<Author>(`/authors/${id}`, {
+    schema: AuthorSchema,
+  });
   return response.data;
 };
 

@@ -17,13 +17,11 @@ function RouteComponent() {
   const toast = useToast();
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<"user-id" | "qr-code">("user-id");
-  const [isMobileView, setIsMobileView] = useState<boolean>(
-    window.innerWidth <= 640,
-  );
-  const handleResize = useThrottledCallback(
-    () => setIsMobileView(window.innerWidth <= 640),
-    { wait: 250, key: "window-resize-handler" },
-  );
+  const [isMobileView, setIsMobileView] = useState<boolean>(window.innerWidth <= 640);
+  const handleResize = useThrottledCallback(() => setIsMobileView(window.innerWidth <= 640), {
+    wait: 250,
+    key: "window-resize-handler",
+  });
 
   useEffect(() => {
     window.addEventListener("resize", handleResize);
@@ -68,17 +66,11 @@ function RouteComponent() {
       <div
         className={cn(
           "page-height grid place-items-center custom-grad p-4",
-          isMobileView
-            ? "min-h-[calc(100dvh-8rem)]"
-            : "min-h-[calc(100dvh-6.5rem)]",
+          isMobileView ? "min-h-[calc(100dvh-8rem)]" : "min-h-[calc(100dvh-6.5rem)]",
         )}
       >
         {/* user id */}
-        <div
-          className={cn(
-            activeTab == "user-id" ? "hero min-h-full px-4 py-8" : "hidden",
-          )}
-        >
+        <div className={cn(activeTab == "user-id" ? "hero min-h-full px-4 py-8" : "hidden")}>
           <div className="hero-content flex-col lg:flex-row-reverse w-full max-w-6xl gap-8">
             <div className="text-center lg:text-left lg:flex-1">
               <h1 className="text-3xl sm:text-4xl font-bold text-secondary text-shadow-lg transition">
@@ -91,20 +83,14 @@ function RouteComponent() {
                   {/* <label aria-label="Upload profile picture"> */}
                   <div className="avatar grid place-items-center">
                     <div className="w-36">
-                      <img
-                        src={user?.profile}
-                        alt="profile-pic"
-                        className="rounded-lg"
-                      />
+                      <img src={user?.profile} alt="profile-pic" className="rounded-lg" />
                     </div>
                   </div>
                   {/* </label> */}
 
                   <div>
                     <label className="floating-label">
-                      <span className="bg-transparent font-black">
-                        Username
-                      </span>
+                      <span className="bg-transparent font-black">Username</span>
                       <input
                         type="text"
                         className="validator input input-bordered w-full focus:outline-none focus:ring-0 focus:ring-accent"
@@ -130,7 +116,7 @@ function RouteComponent() {
                     className="btn btn-primary w-full hover:btn-secondary"
                     type="button"
                     onClick={() => {
-                      window.navigator.clipboard.writeText(user?.email || "");
+                      void window.navigator.clipboard.writeText(user?.email || "");
                       toast.open("email copied");
                     }}
                   >
@@ -142,11 +128,7 @@ function RouteComponent() {
           </div>
         </div>
         {/* qr code*/}
-        <div
-          className={cn(
-            activeTab == "qr-code" ? "hero min-h-full px-4 py-8" : "hidden",
-          )}
-        >
+        <div className={cn(activeTab == "qr-code" ? "hero min-h-full px-4 py-8" : "hidden")}>
           <div className="hero-content flex-col lg:flex-row w-full max-w-6xl gap-8">
             <div className="text-center lg:text-left lg:flex-1">
               <h1 className="text-4xl sm:text-5xl font-bold text-secondary text-shadow-lg transition">
@@ -180,7 +162,7 @@ function RouteComponent() {
                     className="btn btn-primary w-full hover:btn-secondary"
                     type="button"
                     onClick={() => {
-                      window.navigator.clipboard.writeText(api.value);
+                      void window.navigator.clipboard.writeText(api.value);
                       toast.open("data copied");
                     }}
                   >

@@ -8,11 +8,7 @@ import RippleButton from "@/components/RippleButton";
 import authorQueryoptions from "@/hooks/fetchAuthors";
 import Modal, { type ModalHandle } from "@/components/Modal";
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import {
-  AuthorQuerySchema,
-  AuthorQueryFilter,
-  type AuthorQuery,
-} from "@/validators/author";
+import { AuthorQuerySchema, AuthorQueryFilter, type AuthorQuery } from "@/validators/author";
 import NoRecordFound from "@/components/NoRecordFound";
 
 export const Route = createFileRoute("/user/authors/")({
@@ -52,7 +48,7 @@ function RouteComponent() {
     },
     onSubmit: ({ value }) => {
       filterModalRef.current?.close();
-      navigate({
+      void navigate({
         search: () => ({ ...AuthorQueryFilter.parse(value), page: 1 }),
       });
     },
@@ -82,9 +78,7 @@ function RouteComponent() {
           <Pagination
             currentPage={data?.current_page || 0}
             totalPages={data?.page_count || 0}
-            onPageChange={(newPage) =>
-              navigate({ search: (prev) => ({ ...prev, page: newPage }) })
-            }
+            onPageChange={(newPage) => navigate({ search: (prev) => ({ ...prev, page: newPage }) })}
           />
         </div>
       </div>
@@ -106,7 +100,7 @@ function RouteComponent() {
               onSubmit={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                form.handleSubmit();
+                void form.handleSubmit();
               }}
             >
               {/* Author name */}
@@ -119,9 +113,7 @@ function RouteComponent() {
                     <div className="form-control mb-3">
                       <label className="label rounded-lg" htmlFor="author_name">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Author name</span>
                         )}
@@ -150,9 +142,7 @@ function RouteComponent() {
                     <div className="form-control mb-3">
                       <label className="label" htmlFor="nationality">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Nationality</span>
                         )}
@@ -181,9 +171,7 @@ function RouteComponent() {
                     <div className="form-control">
                       <label className="label rounded-full" htmlFor="gender">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Gender</span>
                         )}
@@ -194,9 +182,7 @@ function RouteComponent() {
                         name={field.name}
                         value={field.state.value ?? ""}
                         onChange={(e) =>
-                          field.handleChange(
-                            e.target.value as AuthorQuery["gender"],
-                          )
+                          field.handleChange(e.target.value as AuthorQuery["gender"])
                         }
                         onBlur={field.handleBlur}
                       >
@@ -214,10 +200,7 @@ function RouteComponent() {
 
               {/* Submit */}
               <div className="form-control mt-2 flex justify-center">
-                <RippleButton
-                  type="submit"
-                  className="btn btn-primary rounded-lg w-full"
-                >
+                <RippleButton type="submit" className="btn btn-primary rounded-lg w-full">
                   filter author
                 </RippleButton>
               </div>

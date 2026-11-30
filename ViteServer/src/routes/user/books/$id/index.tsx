@@ -58,9 +58,7 @@ function RouteComponent() {
                     params={{ id: author.author_id.toString() }}
                   >
                     {author.author_name}
-                    {data.authors.indexOf(author) < data.authors.length - 1
-                      ? ","
-                      : ""}
+                    {data.authors.indexOf(author) < data.authors.length - 1 ? "," : ""}
                   </Link>
                 ))}
               </div>

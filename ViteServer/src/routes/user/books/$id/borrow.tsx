@@ -31,12 +31,7 @@ function RouteComponent() {
     onSubmit: ({ value }) => {
       mutate(value, {
         onSuccess: (response) => {
-          toast.open(
-            `created ${response.borrow_id}`,
-            "alert-success",
-            true,
-            5000,
-          );
+          toast.open(`created ${response.borrow_id}`, "alert-success", true, 5000);
         },
         onError: (error) => {
           toast.open(error.message, "alert-error", true, 5000);
@@ -66,7 +61,7 @@ function RouteComponent() {
               onSubmit={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                form.handleSubmit();
+                void form.handleSubmit();
               }}
             >
               <label aria-label="Upload profile picture">
@@ -88,10 +83,7 @@ function RouteComponent() {
                     : undefined;
                   return (
                     <div>
-                      <label
-                        className="floating-label"
-                        htmlFor="requested_book"
-                      >
+                      <label className="floating-label" htmlFor="requested_book">
                         <span
                           className={cn(
                             "transition-colors duration-300",

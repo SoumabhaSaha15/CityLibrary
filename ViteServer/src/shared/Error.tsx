@@ -13,19 +13,11 @@ interface ErrorCardProps {
   reset: () => void;
 }
 
-const ErrorCard = ({
-  icon,
-  title,
-  subtitle,
-  children,
-  reset,
-}: ErrorCardProps) => (
+const ErrorCard = ({ icon, title, subtitle, children, reset }: ErrorCardProps) => (
   <div
     className={cn(
       "flex items-center justify-center p-6 custom-grad",
-      location.pathname.startsWith("/user")
-        ? "min-h-[calc(100dvh-4rem)]"
-        : "min-h-dvh",
+      location.pathname.startsWith("/user") ? "min-h-[calc(100dvh-4rem)]" : "min-h-dvh",
     )}
   >
     <div className="card bg-base-100 border border-base-200/80 shadow-xl max-w-xl w-full p-6 sm:p-8 rounded-2xl">
@@ -34,9 +26,7 @@ const ErrorCard = ({
           {icon}
         </div>
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider">
-            {subtitle}
-          </span>
+          <span className="text-xs font-semibold uppercase tracking-wider">{subtitle}</span>
           <h1 className="text-xl font-bold text-base-content">{title}</h1>
         </div>
       </div>
@@ -53,22 +43,14 @@ const ErrorCard = ({
   </div>
 );
 
-const ZodErrorView = ({
-  error,
-  reset,
-}: {
-  error: ZodError;
-  reset: () => void;
-}) => (
+const ZodErrorView = ({ error, reset }: { error: ZodError; reset: () => void }) => (
   <ErrorCard
     icon={<FaFileCode className="w-6 h-6" />}
     title="Invalid Data Format"
     subtitle="Validation Error"
     reset={reset}
   >
-    <p className="text-sm text-base-content/70 mb-4">
-      Failed schema validation:
-    </p>
+    <p className="text-sm text-base-content/70 mb-4">Failed schema validation:</p>
     <div className="bg-base-200/50 border border-base-200 rounded-xl p-3 mb-6 max-h-60 overflow-y-auto space-y-2">
       {error.issues.map((issue, idx) => (
         <div
@@ -78,22 +60,14 @@ const ZodErrorView = ({
           <code className="font-mono text-warning font-semibold">
             {issue.path.length > 0 ? issue.path.join(".") : "root"}
           </code>
-          <span className="text-base-content/80 text-right">
-            {issue.message}
-          </span>
+          <span className="text-base-content/80 text-right">{issue.message}</span>
         </div>
       ))}
     </div>
   </ErrorCard>
 );
 
-const AxiosErrorView = ({
-  error,
-  reset,
-}: {
-  error: AxiosError;
-  reset: () => void;
-}) => {
+const AxiosErrorView = ({ error, reset }: { error: AxiosError; reset: () => void }) => {
   const statusCode = error.response?.status ?? "Network Error";
   const method = error.config?.method?.toUpperCase();
   const url = error.config?.url;
@@ -111,11 +85,7 @@ const AxiosErrorView = ({
       </div>
       {(method || url) && (
         <div className="bg-base-200/50 border border-base-200 rounded-xl p-3 mb-6 font-mono text-xs text-base-content/70 flex gap-2 overflow-x-auto">
-          {method && (
-            <span className="badge badge-sm badge-neutral uppercase">
-              {method}
-            </span>
-          )}
+          {method && <span className="badge badge-sm badge-neutral uppercase">{method}</span>}
           <span className="truncate">{url || "Unknown"}</span>
         </div>
       )}
@@ -123,13 +93,7 @@ const AxiosErrorView = ({
   );
 };
 
-const UnexpectedErrorView = ({
-  error,
-  reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) => (
+const UnexpectedErrorView = ({ error, reset }: { error: Error; reset: () => void }) => (
   <div className="min-h-[calc(100dvh-4rem)] flex items-center justify-center p-6">
     <div className="card bg-base-100 border border-base-200/80 shadow-xl max-w-lg w-full p-6 sm:p-8 rounded-2xl text-center">
       <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-error/10 flex items-center justify-center text-error">
@@ -138,17 +102,12 @@ const UnexpectedErrorView = ({
       <span className="text-xs font-semibold tracking-wider text-error uppercase">
         Unexpected Error
       </span>
-      <h1 className="text-2xl font-bold text-base-content mt-2 mb-4">
-        Something went wrong
-      </h1>
+      <h1 className="text-2xl font-bold text-base-content mt-2 mb-4">Something went wrong</h1>
       <div className="alert alert-error/10 text-error text-sm mb-6 rounded-xl border border-error/20 text-left">
         {error.message || "Unknown error"}
       </div>
       <div className="flex gap-3">
-        <button
-          className="btn btn-error flex-1 text-white rounded-xl"
-          onClick={reset}
-        >
+        <button className="btn btn-error flex-1 text-white rounded-xl" onClick={reset}>
           Retry
         </button>
         <Link to="/" className="btn btn-outline flex-1 rounded-xl">

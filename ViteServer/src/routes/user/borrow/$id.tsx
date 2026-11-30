@@ -48,8 +48,7 @@ function RouteComponent() {
                 Borrow Request
               </span>
               <h1 className="text-2xl font-bold tracking-tight">
-                ID:{" "}
-                <span className="font-mono text-primary">{data.borrow_id}</span>
+                ID: <span className="font-mono text-primary">{data.borrow_id}</span>
               </h1>
             </div>
             <div>{getStatusBadge()}</div>
@@ -72,9 +71,7 @@ function RouteComponent() {
                 /* Clean, icon-based fallback using theme-derived opacity */
                 <div className="flex flex-col items-center text-base-content/40 gap-2">
                   <BiBookOpen className="h-16 w-16" />
-                  <span className="text-sm font-medium">
-                    No Cover Available
-                  </span>
+                  <span className="text-sm font-medium">No Cover Available</span>
                 </div>
               )}
             </div>
@@ -186,9 +183,7 @@ function RouteComponent() {
                     <h3 className="font-bold text-xs uppercase tracking-wider text-neutral-content/70">
                       Return Condition
                     </h3>
-                    <div className="text-sm font-medium mt-1">
-                      {data.return_condition}
-                    </div>
+                    <div className="text-sm font-medium mt-1">{data.return_condition}</div>
                   </div>
                 </div>
               )}

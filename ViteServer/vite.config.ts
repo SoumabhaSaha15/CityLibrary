@@ -1,6 +1,5 @@
 import path from "path";
 import pwaConfigs from "./vite.pwa.ts";
-// import babel from "@rolldown/plugin-babel";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
@@ -48,7 +47,7 @@ export default defineConfig(({ mode }) => {
             "no-empty-pattern": "error",
             "no-empty-static-block": "error",
             "no-ex-assign": "error",
-            "no-extra-boolean-cast": "error",
+            "no-extra-boolean-cast": "allow",
             "no-fallthrough": "error",
             "no-func-assign": "error",
             "no-global-assign": "error",
@@ -69,7 +68,7 @@ export default defineConfig(({ mode }) => {
             "no-sparse-arrays": "error",
             "no-this-before-super": "error",
             "no-unassigned-vars": "error",
-            "no-undef": "error",
+            // "no-undef": "error",
             "no-unexpected-multiline": "error",
             "no-unreachable": "error",
             "no-unsafe-finally": "error",

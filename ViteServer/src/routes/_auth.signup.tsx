@@ -13,9 +13,7 @@ export const Route = createFileRoute("/_auth/signup")({
 
 function RouteComponent() {
   const defaultImage = import.meta.env.VITE_DEFAULT_USER_IMAGE;
-  const [passwordType, setPasswordType] = useState<"text" | "password">(
-    "password",
-  );
+  const [passwordType, setPasswordType] = useState<"text" | "password">("password");
   const toast = useToast();
   const navigate = useNavigate();
   const [displayImage, setDisplayImage] = useState<string>(defaultImage);
@@ -35,7 +33,7 @@ function RouteComponent() {
         await authActions.signup(value);
         form.reset();
         toast.open("signup successfull", "alert-success");
-        navigate({ to: "/user" });
+        void navigate({ to: "/user" });
       } catch (error) {
         toast.open((error as Error).message, "alert-error");
       }
@@ -65,17 +63,13 @@ function RouteComponent() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    form.handleSubmit();
+                    void form.handleSubmit();
                   }}
                 >
                   <label htmlFor="profile" aria-label="Upload profile picture">
                     <div className="avatar grid place-items-center">
                       <div className="w-32">
-                        <img
-                          src={displayImage}
-                          alt="profile-pic"
-                          className="rounded-lg"
-                        />
+                        <img src={displayImage} alt="profile-pic" className="rounded-lg" />
                       </div>
                     </div>
                   </label>
@@ -83,8 +77,7 @@ function RouteComponent() {
                   <form.Field name="profile">
                     {(field) => {
                       const isInvalid =
-                        field.state.meta.isTouched &&
-                        field.state.meta.errors.length > 0;
+                        field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
                       return (
                         <input
@@ -135,9 +128,7 @@ function RouteComponent() {
                               id="NameInput"
                               name={field.name}
                               value={field.state.value ?? ""}
-                              onChange={(e) =>
-                                field.handleChange(e.target.value)
-                              }
+                              onChange={(e) => field.handleChange(e.target.value)}
                               onBlur={field.handleBlur}
                               placeholder="Your name"
                               autoComplete="name"
@@ -156,10 +147,7 @@ function RouteComponent() {
                         : undefined;
                       return (
                         <div>
-                          <label
-                            className="floating-label"
-                            htmlFor="EmailInput"
-                          >
+                          <label className="floating-label" htmlFor="EmailInput">
                             <span
                               className={cn(
                                 "transition-colors duration-300",
@@ -177,9 +165,7 @@ function RouteComponent() {
                               id="EmailInput"
                               name={field.name}
                               value={field.state.value ?? ""}
-                              onChange={(e) =>
-                                field.handleChange(e.target.value)
-                              }
+                              onChange={(e) => field.handleChange(e.target.value)}
                               onBlur={field.handleBlur}
                               placeholder="your.email@example.com"
                               required
@@ -197,10 +183,7 @@ function RouteComponent() {
                         : undefined;
                       return (
                         <div>
-                          <label
-                            className="floating-label"
-                            htmlFor="PasswordInput"
-                          >
+                          <label className="floating-label" htmlFor="PasswordInput">
                             <span
                               className={cn(
                                 "transition-colors duration-300",
@@ -218,9 +201,7 @@ function RouteComponent() {
                               id="PasswordInput"
                               name={field.name}
                               value={field.state.value ?? ""}
-                              onChange={(e) =>
-                                field.handleChange(e.target.value)
-                              }
+                              onChange={(e) => field.handleChange(e.target.value)}
                               onBlur={field.handleBlur}
                               placeholder="****"
                               autoComplete="new-password"
@@ -238,9 +219,7 @@ function RouteComponent() {
                       type="checkbox"
                       className="checkbox"
                       onChange={() =>
-                        setPasswordType((prev) =>
-                          prev === "password" ? "text" : "password",
-                        )
+                        setPasswordType((prev) => (prev === "password" ? "text" : "password"))
                       }
                     />
                   </label>

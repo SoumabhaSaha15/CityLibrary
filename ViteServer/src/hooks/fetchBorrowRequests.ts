@@ -2,18 +2,13 @@ import base from "@/util/axios-base";
 import type { AxiosResponse } from "axios";
 // import Bo
 import { queryOptions } from "@tanstack/react-query";
-import {
-  BorrowPaginatedSchema,
-  type BorrowPaginated,
-  type BorrowQuery,
-} from "@/validators/borrow";
+import { BorrowPaginatedSchema, type BorrowPaginated, type BorrowQuery } from "@/validators/borrow";
 
 const borrowQuery = async (query: BorrowQuery) => {
-  const response: AxiosResponse<BorrowPaginated> =
-    await base.get<BorrowPaginated>("/borrows", {
-      schema: BorrowPaginatedSchema,
-      params: query,
-    });
+  const response: AxiosResponse<BorrowPaginated> = await base.get<BorrowPaginated>("/borrows", {
+    schema: BorrowPaginatedSchema,
+    params: query,
+  });
   return response.data;
 };
 

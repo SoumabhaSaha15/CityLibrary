@@ -9,9 +9,7 @@ export type ThemeOptionsType = z.infer<typeof ThemeOptionsValidator>;
 const getDefaultTheme = (): ThemeOptionsType => {
   const dark: ThemeOptionsType = "dark";
   if (typeof window === "undefined") return dark;
-  const { success, data } = ThemeOptionsValidator.safeParse(
-    localStorage.getItem("theme"),
-  );
+  const { success, data } = ThemeOptionsValidator.safeParse(localStorage.getItem("theme"));
   const theme = success ? data : dark;
   document.documentElement.setAttribute("data-theme", theme);
   return theme;

@@ -20,8 +20,7 @@ export const Route = createFileRoute("/user/borrow/")({
       });
     }
   },
-  loader: ({ context: { queryClient }, deps }) =>
-    queryClient.query(borrowQueryOptions(deps)),
+  loader: ({ context: { queryClient }, deps }) => queryClient.query(borrowQueryOptions(deps)),
   validateSearch: BorrowQuerySchema,
 });
 
@@ -71,11 +70,7 @@ function RouteComponent() {
       </div>
       <div className="fab">
         {/* a focusable div with tabIndex is necessary to work on all browsers. role="button" is necessary for accessibility */}
-        <RippleButton
-          tabIndex={0}
-          role="button"
-          className="btn btn-lg btn-circle btn-primary"
-        >
+        <RippleButton tabIndex={0} role="button" className="btn btn-lg btn-circle btn-primary">
           <MdMenu />
         </RippleButton>
 
@@ -83,9 +78,9 @@ function RouteComponent() {
         <RippleButton
           className="btn btn-lg btn-circle"
           onClick={() => {
-            queryClient.resetQueries({ queryKey: ["borrows"] });
+            void queryClient.resetQueries({ queryKey: ["borrows"] });
             toast.open("refreshing page", "alert-info");
-            router.invalidate();
+            void router.invalidate();
           }}
         >
           <MdRefresh />
@@ -98,9 +93,7 @@ function RouteComponent() {
         <Pagination
           currentPage={data?.current_page || 0}
           totalPages={data?.page_count || 0}
-          onPageChange={(newPage) =>
-            navigate({ search: (prev) => ({ ...prev, page: newPage }) })
-          }
+          onPageChange={(newPage) => navigate({ search: (prev) => ({ ...prev, page: newPage }) })}
         />
       </div>
     </>

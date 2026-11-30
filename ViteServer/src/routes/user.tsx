@@ -3,6 +3,7 @@ import { ImQuill } from "react-icons/im";
 import { MdHistory } from "react-icons/md";
 import { IoLogOut } from "react-icons/io5";
 import { useRipple } from "use-ripple-hook";
+import PageTransition from "@/PageTransition";
 import { GoHomeFill } from "react-icons/go";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { authActions, useAuth } from "@/store/auth";
@@ -40,7 +41,7 @@ function User() {
       <input id="side-rails" type="checkbox" className="drawer-toggle" />
       <div className="drawer-content">
         {/* Navbar */}
-        <nav className="navbar w-full bg-base-300">
+        <nav className="navbar w-full bg-base-300" id="UserOutletNavbar">
           <div className="flex flex-1 justify-baseline items-center flex-row">
             <label
               htmlFor="side-rails"
@@ -51,10 +52,7 @@ function User() {
             >
               <GiHamburgerMenu className="size-6" />
             </label>
-            <Link
-              to="/"
-              className="btn btn-ghost text-xl gap-2 rounded-lg hover:bg-base-100"
-            >
+            <Link to="/" className="btn btn-ghost text-xl gap-2 rounded-lg hover:bg-base-100">
               <BiBook className="w-6 h-6 text-accent" />
               <span className="font-bold bg-gradient-to-right from-primary to-secondary bg-clip-text">
                 CityLibrary
@@ -66,23 +64,18 @@ function User() {
               <div className="w-10 rounded-full">
                 <img
                   alt="Tailwind CSS Navbar component"
-                  src={
-                    auth.user?.profile ||
-                    import.meta.env.VITE_DEFAULT_USER_IMAGE
-                  }
+                  src={auth.user?.profile || import.meta.env.VITE_DEFAULT_USER_IMAGE}
                 />
               </div>
             </div>
           </div>
         </nav>
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </div>
       <div className="drawer-side is-drawer-close:overflow-visible">
-        <label
-          htmlFor="side-rails"
-          aria-label="close sidebar"
-          className="drawer-overlay"
-        />
+        <label htmlFor="side-rails" aria-label="close sidebar" className="drawer-overlay" />
         <div className="flex min-h-full flex-col items-start bg-base-200 is-drawer-close:w-14 is-drawer-open:w-64">
           {/* Sidebar content here */}
           <ul className="menu w-full grow gap-0.5 bg-base-100">
@@ -95,9 +88,7 @@ function User() {
               >
                 {/* Home icon */}
                 <GoHomeFill className="size-6 text-accent" />
-                <span className="is-drawer-close:hidden text-accent font-bold">
-                  Homepage
-                </span>
+                <span className="is-drawer-close:hidden text-accent font-bold">Homepage</span>
               </RippleButton>
             </li>
 
@@ -106,13 +97,11 @@ function User() {
                 className="bg-base-300 hover:bg-primary p-2 is-drawer-close:tooltip is-drawer-close:tooltip-right is-drawer-open:h-10 max-h-10 rounded-sm is-drawer-close:justify-center is-drawer-close:aspect-square"
                 data-tip="Book"
                 onClick={() => {
-                  navigate({ to: "/user/books", params: { page: 1 } });
+                  void navigate({ to: "/user/books", params: { page: 1 } });
                 }}
               >
                 <BiSolidBookAlt className="size-6 text-accent" />
-                <span className="is-drawer-close:hidden text-accent font-bold">
-                  Book
-                </span>
+                <span className="is-drawer-close:hidden text-accent font-bold">Book</span>
               </RippleButton>
             </li>
 
@@ -121,13 +110,11 @@ function User() {
                 className="bg-base-300 hover:bg-primary p-2 is-drawer-close:tooltip is-drawer-close:tooltip-right is-drawer-open:h-10 max-h-10 rounded-sm is-drawer-close:justify-center is-drawer-close:aspect-square"
                 data-tip="Author"
                 onClick={() => {
-                  navigate({ to: "/user/authors", params: { page: 1 } });
+                  void navigate({ to: "/user/authors", params: { page: 1 } });
                 }}
               >
                 <ImQuill className="size-6 text-accent" />
-                <span className="is-drawer-close:hidden text-accent font-bold">
-                  Author
-                </span>
+                <span className="is-drawer-close:hidden text-accent font-bold">Author</span>
               </RippleButton>
             </li>
 
@@ -135,12 +122,10 @@ function User() {
               <RippleButton
                 className="bg-base-300 hover:bg-primary p-2 is-drawer-close:tooltip is-drawer-close:tooltip-right is-drawer-open:h-10 max-h-10 rounded-t-sm rounded-b-lg is-drawer-close:justify-center is-drawer-close:aspect-square"
                 data-tip="Borrow History"
-                onClick={() => navigate({ to: "/user/borrow" })}
+                onClick={() => void navigate({ to: "/user/borrow" })}
               >
                 <MdHistory className="size-6 text-accent" />
-                <span className="is-drawer-close:hidden text-accent font-bold">
-                  Borrow History
-                </span>
+                <span className="is-drawer-close:hidden text-accent font-bold">Borrow History</span>
               </RippleButton>
             </li>
           </ul>
@@ -157,16 +142,14 @@ function User() {
                       .logout()
                       .then(() => {
                         queryClient.clear();
-                        navigate({ to: "/login" });
+                        void navigate({ to: "/login" });
                       })
                       .catch(console.error);
                   }
                 }}
               >
                 <IoLogOut className="size-6 rotate-180 text-error-content" />
-                <span className="is-drawer-close:hidden text-error-content font-black">
-                  Logout
-                </span>
+                <span className="is-drawer-close:hidden text-error-content font-black">Logout</span>
               </RippleButton>
             </li>
 
@@ -180,9 +163,7 @@ function User() {
                 ref={closeRipple}
               >
                 <TbLayoutSidebarRightExpandFilled className="is-drawer-close:rotate-180 transition-transform size-6 text-accent-content dark:text-accent" />
-                <span className="is-drawer-close:hidden text-accent font-bold">
-                  Close
-                </span>
+                <span className="is-drawer-close:hidden text-accent font-bold">Close</span>
               </label>
             </li>
 
@@ -198,9 +179,7 @@ function User() {
                 ) : (
                   <IoMdMoon className="size-6 text-accent hover:rotate-360 transition-transform" />
                 )}
-                <span className="is-drawer-close:hidden text-accent font-bold">
-                  {theme}
-                </span>
+                <span className="is-drawer-close:hidden text-accent font-bold">{theme}</span>
               </RippleButton>
             </li>
           </ul>

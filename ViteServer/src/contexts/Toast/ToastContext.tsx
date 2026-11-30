@@ -2,23 +2,15 @@ import { createContext, use, type Context } from "react";
 import { z } from "zod";
 
 export const ToastOptionsValidator = z.strictObject({
-  toastVariant: z.enum([
-    "alert-info",
-    "alert-success",
-    "alert-warning",
-    "alert-error",
-  ]),
+  toastVariant: z.enum(["alert-info", "alert-success", "alert-warning", "alert-error"]),
   toastPosition: z
     .tuple([
       z.enum(["", "toast-start", "toast-end", "toast-center"]),
       z.enum(["", "toast-top", "toast-bottom", "toast-middle"]),
     ])
-    .refine(
-      (v) => (v[0] === "" && v[1] === "") || (v[0] !== "" && v[1] !== ""),
-      {
-        message: "Both position values must be empty or both must be defined.",
-      },
-    ),
+    .refine((v) => (v[0] === "" && v[1] === "") || (v[0] !== "" && v[1] !== ""), {
+      message: "Both position values must be empty or both must be defined.",
+    }),
 });
 
 export type ToastOptionsType = z.infer<typeof ToastOptionsValidator>;
@@ -41,16 +33,15 @@ export type ToastContextProps = {
   close: (id: string) => void;
 };
 
-export const ToastContext: Context<ToastContextProps> =
-  createContext<ToastContextProps>({
-    openGlobal: () => {
-      console.warn("ToastContext.openGlobal called outside of ToastProvider");
-      return "";
-    },
-    close: () => {
-      console.warn("ToastContext.close called outside of ToastProvider");
-    },
-  });
+export const ToastContext: Context<ToastContextProps> = createContext<ToastContextProps>({
+  openGlobal: () => {
+    console.warn("ToastContext.openGlobal called outside of ToastProvider");
+    return "";
+  },
+  close: () => {
+    console.warn("ToastContext.close called outside of ToastProvider");
+  },
+});
 
 export const useToast = (
   config: ToastPositionParam = {
@@ -61,8 +52,7 @@ export const useToast = (
   const context = use(ToastContext);
 
   const vertical = (config.vertical ?? "toast-bottom") as ToastPositionTuple[1];
-  const horizontal = (config.horizontal ??
-    "toast-end") as ToastPositionTuple[0];
+  const horizontal = (config.horizontal ?? "toast-end") as ToastPositionTuple[0];
 
   const open = (
     content: string,
@@ -70,10 +60,7 @@ export const useToast = (
     autoClose = true,
     timeout = 3000,
   ): string => {
-    return context.openGlobal(content, variant, autoClose, timeout, [
-      horizontal,
-      vertical,
-    ]);
+    return context.openGlobal(content, variant, autoClose, timeout, [horizontal, vertical]);
   };
 
   return { open, close: context.close };

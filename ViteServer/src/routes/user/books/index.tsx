@@ -8,11 +8,7 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import RippleButton from "@/components/RippleButton";
 import NoRecordFound from "@/components/NoRecordFound";
 import Modal, { type ModalHandle } from "@/components/Modal";
-import {
-  BookQuerySchema,
-  type BookQuery,
-  BookQueryFilter,
-} from "@/validators/book";
+import { BookQuerySchema, type BookQuery, BookQueryFilter } from "@/validators/book";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/user/books/")({
@@ -48,7 +44,7 @@ function RouteComponent() {
     },
     onSubmit: ({ value }) => {
       filterModalRef.current?.close();
-      navigate({
+      void navigate({
         search: () => ({ ...BookQueryFilter.parse(value), page: 1 }),
       });
     },
@@ -76,9 +72,7 @@ function RouteComponent() {
           <Pagination
             currentPage={data?.current_page || 0}
             totalPages={data?.page_count || 0}
-            onPageChange={(newPage) =>
-              navigate({ search: (prev) => ({ ...prev, page: newPage }) })
-            }
+            onPageChange={(newPage) => navigate({ search: (prev) => ({ ...prev, page: newPage }) })}
           />
         </div>
       </div>
@@ -100,7 +94,7 @@ function RouteComponent() {
               onSubmit={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                form.handleSubmit();
+                void form.handleSubmit();
               }}
             >
               {/* Book name */}
@@ -113,9 +107,7 @@ function RouteComponent() {
                     <div className="form-control mb-3">
                       <label className="label rounded-lg" htmlFor="book_name">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Book name</span>
                         )}
@@ -144,9 +136,7 @@ function RouteComponent() {
                     <div className="form-control mb-3">
                       <label className="label" htmlFor="genre_name">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Book genre</span>
                         )}
@@ -173,14 +163,9 @@ function RouteComponent() {
                     : undefined;
                   return (
                     <div className="form-control mb-3">
-                      <label
-                        className="label rounded-full"
-                        htmlFor="book_language"
-                      >
+                      <label className="label rounded-full" htmlFor="book_language">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Book language</span>
                         )}
@@ -207,14 +192,9 @@ function RouteComponent() {
                     : undefined;
                   return (
                     <div className="form-control">
-                      <label
-                        className="label rounded-full"
-                        htmlFor="author_name"
-                      >
+                      <label className="label rounded-full" htmlFor="author_name">
                         {errorMessage ? (
-                          <span className="label-text text-error">
-                            {errorMessage}
-                          </span>
+                          <span className="label-text text-error">{errorMessage}</span>
                         ) : (
                           <span className="label-text">Author name</span>
                         )}
@@ -235,10 +215,7 @@ function RouteComponent() {
 
               {/* Submit */}
               <div className="form-control mt-2 flex justify-center">
-                <RippleButton
-                  type="submit"
-                  className="btn btn-primary rounded-lg w-full"
-                >
+                <RippleButton type="submit" className="btn btn-primary rounded-lg w-full">
                   filter book
                 </RippleButton>
               </div>

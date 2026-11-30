@@ -32,7 +32,7 @@ const BookCard = ({ book }: BookCardProps) => {
               type="button"
               className="btn btn-primary flex-1 hover:btn-secondary"
               onClick={() => {
-                navigate({
+                void navigate({
                   to: "/user/books/$id",
                   params: { id: book.book_id.toString() },
                 });
@@ -44,7 +44,7 @@ const BookCard = ({ book }: BookCardProps) => {
               type="button"
               className="btn btn-accent flex-1"
               onClick={() => {
-                navigate({
+                void navigate({
                   to: "/user/books/$id/borrow",
                   params: { id: book.book_id.toString() },
                 });
@@ -72,9 +72,7 @@ const BookCard = ({ book }: BookCardProps) => {
           {/* Authors */}
           <div>
             <label className="label rounded-lg" htmlFor="authors">
-              <span className="label-text font-black flex items-center gap-1">
-                Authors
-              </span>
+              <span className="label-text font-black flex items-center gap-1">Authors</span>
             </label>
             <input
               id="authors"
@@ -90,9 +88,7 @@ const BookCard = ({ book }: BookCardProps) => {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label rounded-lg" htmlFor="genre">
-                <span className="label-text font-black flex items-center gap-1">
-                  Genre
-                </span>
+                <span className="label-text font-black flex items-center gap-1">Genre</span>
               </label>
               <input
                 id="genre"
@@ -105,9 +101,7 @@ const BookCard = ({ book }: BookCardProps) => {
 
             <div>
               <label className="label rounded-lg" htmlFor="language">
-                <span className="label-text font-black flex items-center gap-1">
-                  Language
-                </span>
+                <span className="label-text font-black flex items-center gap-1">Language</span>
               </label>
               <input
                 id="language"

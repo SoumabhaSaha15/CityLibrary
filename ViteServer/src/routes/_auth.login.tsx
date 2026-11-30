@@ -14,9 +14,7 @@ export const Route = createFileRoute("/_auth/login")({
 function RouteComponent() {
   const toast = useToast();
   const navigate = useNavigate();
-  const [passwordType, setPasswordType] = useState<"text" | "password">(
-    "password",
-  );
+  const [passwordType, setPasswordType] = useState<"text" | "password">("password");
 
   const form = useForm({
     defaultValues: {
@@ -31,7 +29,7 @@ function RouteComponent() {
         await authActions.loginWithCred(value);
         form.reset();
         toast.open("login successfull", "alert-success");
-        navigate({ to: "/user" });
+        void navigate({ to: "/user" });
       } catch (error) {
         toast.open((error as Error).message, "alert-error");
       }
@@ -61,7 +59,7 @@ function RouteComponent() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    form.handleSubmit();
+                    void form.handleSubmit();
                   }}
                 >
                   <form.Field name="username">
@@ -89,9 +87,7 @@ function RouteComponent() {
                               id="NameInput"
                               name={field.name}
                               value={field.state.value}
-                              onChange={(e) =>
-                                field.handleChange(e.target.value)
-                              }
+                              onChange={(e) => field.handleChange(e.target.value)}
                               onBlur={field.handleBlur}
                               placeholder="Your name"
                               autoComplete="name"
@@ -110,10 +106,7 @@ function RouteComponent() {
                         : undefined;
                       return (
                         <div>
-                          <label
-                            className="floating-label"
-                            htmlFor="PasswordInput"
-                          >
+                          <label className="floating-label" htmlFor="PasswordInput">
                             <span
                               className={cn(
                                 "transition-colors duration-300",
@@ -131,9 +124,7 @@ function RouteComponent() {
                               id="PasswordInput"
                               name={field.name}
                               value={field.state.value}
-                              onChange={(e) =>
-                                field.handleChange(e.target.value)
-                              }
+                              onChange={(e) => field.handleChange(e.target.value)}
                               onBlur={field.handleBlur}
                               placeholder="****"
                               autoComplete="new-password"
@@ -151,9 +142,7 @@ function RouteComponent() {
                       type="checkbox"
                       className="checkbox"
                       onChange={() =>
-                        setPasswordType((prev) =>
-                          prev === "password" ? "text" : "password",
-                        )
+                        setPasswordType((prev) => (prev === "password" ? "text" : "password"))
                       }
                     />
                   </label>

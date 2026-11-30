@@ -9,9 +9,7 @@ const NotFoundPage = () => {
     <div
       className={cn(
         "flex items-center justify-center p-6 custom-grad",
-        location.pathname.startsWith("/user")
-          ? "min-h-[calc(100dvh-4rem)]"
-          : "min-h-dvh",
+        location.pathname.startsWith("/user") ? "min-h-[calc(100dvh-4rem)]" : "min-h-dvh",
       )}
     >
       <div className="card bg-base-100 border border-base-200/80 shadow-xl max-w-md w-full p-8 text-center rounded-2xl">
@@ -19,12 +17,8 @@ const NotFoundPage = () => {
           <MdOutlineBrokenImage className="w-8 h-8" />
         </div>
 
-        <span className="text-sm font-semibold tracking-wider text-error uppercase">
-          Error 404
-        </span>
-        <h1 className="text-3xl font-bold text-base-content mt-1 mb-2">
-          Page Not Found
-        </h1>
+        <span className="text-sm font-semibold tracking-wider text-error uppercase">Error 404</span>
+        <h1 className="text-3xl font-bold text-base-content mt-1 mb-2">Page Not Found</h1>
         <p className="text-sm text-base-content/70 mb-6">
           The route you are looking for does not exist or has been moved.
         </p>

@@ -14,11 +14,7 @@ interface PaginationProp {
   onPageChange: (page: number) => void;
 }
 
-const Pagination = ({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: PaginationProp) => {
+const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProp) => {
   // Zag.js natively calculates pages using 'count' (total items) and 'pageSize'
   // We can perfectly simulate 'totalPages' by setting count = totalPages and pageSize = 1
   const service = useMachine(pagination.machine, {
@@ -53,8 +49,7 @@ const Pagination = ({
               {...api.getItemProps({ type: "page", value: page.value })}
               className={cn(
                 "join-item btn rounded-sm",
-                api.page === page.value &&
-                  "btn-active btn-primary pointer-events-none",
+                api.page === page.value && "btn-active btn-primary pointer-events-none",
               )}
             >
               {page.value}
