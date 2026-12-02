@@ -1,6 +1,7 @@
-import { cn } from "@/util/cn";
-import { MdOutlineBrokenImage } from "react-icons/md";
 import { Link, useRouter } from "@tanstack/react-router";
+import { MdOutlineBrokenImage } from "react-icons/md";
+
+import { cn } from "@/util/cn";
 
 const NotFoundPage = () => {
   const router = useRouter();

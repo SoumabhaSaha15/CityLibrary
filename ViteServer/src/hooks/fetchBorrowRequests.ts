@@ -1,7 +1,8 @@
-import base from "@/util/axios-base";
-import type { AxiosResponse } from "axios";
 // import Bo
 import { queryOptions } from "@tanstack/react-query";
+import type { AxiosResponse } from "axios";
+
+import base from "@/util/axios-base";
 import { BorrowPaginatedSchema, type BorrowPaginated, type BorrowQuery } from "@/validators/borrow";
 
 const borrowQuery = async (query: BorrowQuery) => {

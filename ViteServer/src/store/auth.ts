@@ -1,6 +1,7 @@
-import base from "@/util/axios-base";
 import { Store } from "@tanstack/react-store";
 import { useSelector } from "@tanstack/react-store";
+
+import base from "@/util/axios-base";
 import {
   type ResponseSchema,
   responseSchema,

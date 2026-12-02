@@ -1,12 +1,13 @@
-import { useId } from "react";
-import { cn } from "@/util/cn";
-import RippleButton from "@/components/RippleButton";
 import * as pagination from "@zag-js/pagination";
 import { useMachine, normalizeProps } from "@zag-js/react";
+import { useId } from "react";
 import {
   MdOutlineKeyboardDoubleArrowLeft,
   MdOutlineKeyboardDoubleArrowRight,
 } from "react-icons/md";
+
+import RippleButton from "@/components/RippleButton";
+import { cn } from "@/util/cn";
 
 interface PaginationProp {
   currentPage: number; // 1-indexed

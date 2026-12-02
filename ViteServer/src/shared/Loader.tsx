@@ -1,5 +1,6 @@
-import { cn } from "@/util/cn";
 import { BiLoaderAlt } from "react-icons/bi";
+
+import { cn } from "@/util/cn";
 
 const LoadingPage = () => {
   return (

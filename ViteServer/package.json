@@ -5,7 +5,7 @@
   "description": "A library management system built with Vite, React, TypeScript, & Django.",
   "type": "module",
   "scripts": {
-    "fmt": "vp fmt",
+    "fmt": "vp fmt .",
     "dev": "vp dev",
     "build": "tsc -b && vp build",
     "lint": "vp lint .",
@@ -18,7 +18,7 @@
     "@tanstack/pacer": "0.23.1",
     "@tanstack/query-async-storage-persister": "5.108.4",
     "@tanstack/react-form": "1.33.6",
-    "@tanstack/react-hotkeys": "0.29.2",
+    "@tanstack/react-hotkeys": "0.29.6",
     "@tanstack/react-pacer": "0.24.1",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-query-persist-client": "5.108.4",
@@ -34,8 +34,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "^5.7.0",
-    "react-intersection-observer": "^11.0.1",
-    "tailwind-merge": "3.7.1",
+    "tailwind-merge": "3.7.3",
     "use-ripple-hook": "^2.0.0",
     "zod": "4.6.7"
   },
@@ -44,7 +43,7 @@
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-form-devtools": "0.2.35",
-    "@tanstack/react-hotkeys-devtools": "0.14.22",
+    "@tanstack/react-hotkeys-devtools": "0.14.25",
     "@tanstack/react-pacer-devtools": "0.9.1",
     "@tanstack/react-query-devtools": "5.108.4",
     "@tanstack/react-router-devtools": "1.167.4",
@@ -56,12 +55,16 @@
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "6.3.0",
     "daisyui": "5.8.3",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "oxc-transform-react": "0.156.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "vite": "catalog:",
     "vite-plugin-pwa": "^2.0.0",
     "vite-plus": "catalog:"
-  }
+  },
+  "engines": {
+    "node": ">=24.x"
+  },
+  "packageManager": "pnpm@12.25.1"
 }

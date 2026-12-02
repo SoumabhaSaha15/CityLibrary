@@ -1,5 +1,6 @@
-import { cn } from "@/util/cn";
 import { FaFileCircleXmark } from "react-icons/fa6";
+
+import { cn } from "@/util/cn";
 export default function NoRecordFound({ className = "" }) {
   return (
     <div className={cn("card", className)}>

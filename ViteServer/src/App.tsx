@@ -1,8 +1,9 @@
+import { RouterProvider } from "@tanstack/react-router";
+import { useSelector } from "@tanstack/react-store";
+
 import { router } from "@/router";
 import { authStore } from "@/store/auth";
 import { themeStore } from "@/store/theme";
-import { useSelector } from "@tanstack/react-store";
-import { RouterProvider } from "@tanstack/react-router";
 
 export default function App() {
   const auth = useSelector(authStore, (state) => state);

@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { Store, useSelector } from "@tanstack/react-store";
+import { z } from "zod";
 
 export const ThemeOptionsValidator = z.enum(["light", "dark"]);
 

@@ -1,5 +1,6 @@
-import { authActions } from "@/store/auth";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+
+import { authActions } from "@/store/auth";
 export const Route = createFileRoute("/_auth")({
   component: RouteComponent,
   beforeLoad: async ({ context: { auth } }) => {

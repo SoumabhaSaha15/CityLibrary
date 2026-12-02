@@ -1,13 +1,15 @@
-import { type AuthState } from "@/store/auth";
-import type { ThemeOptionsType } from "@/store/theme";
-import type { QueryClient } from "@tanstack/react-query";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { FormDevtoolsPanel } from "@tanstack/react-form-devtools";
 import { HotkeysDevtoolsPanel } from "@tanstack/react-hotkeys-devtools";
-import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { PacerDevtoolsPanel } from "@tanstack/react-pacer-devtools";
+import type { QueryClient } from "@tanstack/react-query";
+import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+
+// import PageTransition from "@/PageTransition";
+import { type AuthState } from "@/store/auth";
+import type { ThemeOptionsType } from "@/store/theme";
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;

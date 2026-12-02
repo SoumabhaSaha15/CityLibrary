@@ -1,5 +1,6 @@
-import bookQueryOptionsById from "@/hooks/fetchBookById";
 import { createFileRoute, Link } from "@tanstack/react-router";
+
+import bookQueryOptionsById from "@/hooks/fetchBookById";
 
 export const Route = createFileRoute("/user/books/$id/")({
   component: RouteComponent,

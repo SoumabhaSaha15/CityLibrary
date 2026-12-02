@@ -1,7 +1,8 @@
 import z from "zod";
+
+import { cleanEmptyString } from "./clean-empty-strings";
 import { date } from "./date";
 import { pageSchema, pageQuerySchema } from "./page";
-import { cleanEmptyString } from "./clean-empty-strings";
 
 export const AuthorSchema = z.strictObject({
   author_id: z.number().int().positive(),

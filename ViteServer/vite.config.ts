@@ -1,16 +1,25 @@
 import path from "path";
-import pwaConfigs from "./vite.pwa.ts";
-import react from "@vitejs/plugin-react";
+
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, lazyPlugins } from "vite-plus";
+
+import pwaConfigs from "./vite.pwa.ts";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   const targetUrl = env.VITE_CORS_URL;
   return {
-    fmt: {},
+    fmt: {
+      semi: true,
+      singleQuote: false,
+      sortImports: {
+        ignoreCase: true,
+        order: "asc",
+      },
+    },
     lint: {
       plugins: ["oxc", "typescript", "unicorn"],
       categories: {

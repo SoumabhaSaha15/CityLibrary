@@ -1,15 +1,16 @@
-import { useRef } from "react";
 import { useForm } from "@tanstack/react-form";
-import { MdSearch } from "react-icons/md";
-import Pagination from "@/components/Pagination";
-import AuthorCard from "@/components/AuthorCard";
 import { useHotkey } from "@tanstack/react-hotkeys";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useRef } from "react";
+import { MdSearch } from "react-icons/md";
+
+import AuthorCard from "@/components/AuthorCard";
+import Modal, { type ModalHandle } from "@/components/Modal";
+import NoRecordFound from "@/components/NoRecordFound";
+import Pagination from "@/components/Pagination";
 import RippleButton from "@/components/RippleButton";
 import authorQueryoptions from "@/hooks/fetchAuthors";
-import Modal, { type ModalHandle } from "@/components/Modal";
-import { createFileRoute, redirect } from "@tanstack/react-router";
 import { AuthorQuerySchema, AuthorQueryFilter, type AuthorQuery } from "@/validators/author";
-import NoRecordFound from "@/components/NoRecordFound";
 
 export const Route = createFileRoute("/user/authors/")({
   component: RouteComponent,

@@ -1,6 +1,7 @@
-import base from "@/util/axios-base";
-import type { AxiosResponse } from "axios";
 import { queryOptions } from "@tanstack/react-query";
+import type { AxiosResponse } from "axios";
+
+import base from "@/util/axios-base";
 import { BookSchema, type Book } from "@/validators/book";
 
 const bookQueryById = async (id: number) => {

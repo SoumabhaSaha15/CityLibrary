@@ -1,11 +1,12 @@
-import { cn } from "@/util/cn";
-import { useState } from "react";
-import { authActions } from "@/store/auth";
 import { useForm } from "@tanstack/react-form";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useState } from "react";
+
 import RippleButton from "@/components/RippleButton";
 import { useToast } from "@/contexts/Toast/ToastContext";
+import { authActions } from "@/store/auth";
+import { cn } from "@/util/cn";
 import { loginSchema, type LoginSchema } from "@/validators/user-auth";
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_auth/login")({
   component: RouteComponent,

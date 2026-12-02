@@ -1,13 +1,14 @@
-import { cn } from "@/util/cn";
-import { useAuth } from "@/store/auth";
-import * as qrCode from "@zag-js/qr-code";
-import { useState, useId, useEffect } from "react";
-import RippleButton from "@/components/RippleButton";
 import { useThrottledCallback } from "@tanstack/react-pacer";
-import { useToast } from "@/contexts/Toast/ToastContext";
 import { createFileRoute } from "@tanstack/react-router";
-import { FaCircleUser, FaQrcode } from "react-icons/fa6";
+import * as qrCode from "@zag-js/qr-code";
 import { useMachine, normalizeProps } from "@zag-js/react";
+import { useState, useId, useEffect } from "react";
+import { FaCircleUser, FaQrcode } from "react-icons/fa6";
+
+import RippleButton from "@/components/RippleButton";
+import { useToast } from "@/contexts/Toast/ToastContext";
+import { useAuth } from "@/store/auth";
+import { cn } from "@/util/cn";
 
 export const Route = createFileRoute("/user/")({
   component: RouteComponent,

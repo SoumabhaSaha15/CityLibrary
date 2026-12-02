@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+
 import authorQueryOptionsById from "@/hooks/fetchAuthorById";
 
 export const Route = createFileRoute("/user/authors/$id")({

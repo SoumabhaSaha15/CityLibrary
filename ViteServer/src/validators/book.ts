@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { date } from "./date";
-import { pageQuerySchema, pageSchema } from "./page";
+
 import { AuthorSchema } from "./author";
 import { cleanEmptyString } from "./clean-empty-strings";
+import { date } from "./date";
+import { pageQuerySchema, pageSchema } from "./page";
 
 export const BookSchema = z.strictObject({
   book_id: z.coerce.number().positive(),

@@ -1,8 +1,9 @@
-import { ZodError } from "zod";
-import { AxiosError } from "axios";
-import { MdErrorOutline } from "react-icons/md";
-import { FaBug, FaFileCode, FaServer } from "react-icons/fa";
 import { Link, type ErrorComponentProps } from "@tanstack/react-router";
+import { AxiosError } from "axios";
+import { FaBug, FaFileCode, FaServer } from "react-icons/fa";
+import { MdErrorOutline } from "react-icons/md";
+import { ZodError } from "zod";
+
 import { cn } from "@/util/cn";
 
 interface ErrorCardProps {

@@ -1,131 +1,197 @@
-import { useGSAP } from "@gsap/react";
-import { useBlocker, useRouterState } from "@tanstack/react-router";
-import gsap from "gsap";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useBlocker, useRouterState, type ShouldBlockFn } from "@tanstack/react-router";
+import { useCallback, useRef, type ReactNode } from "react";
 
-gsap.registerPlugin(useGSAP);
+import { gsap, useGSAP } from "@/gsap";
 
-/* -------------------------------------------------------------------------- */
-/*  Collapse: GSAP version of MUI's <Collapse in>                             */
-/* -------------------------------------------------------------------------- */
+type OutroBuilder = (onComplete: () => void, onInterrupt: () => void) => gsap.core.Tween;
 
-type CollapseProps = {
-  in: boolean;
-  /** seconds */
-  duration?: number;
-  ease?: string;
-  onEntered?: () => void;
-  onExited?: () => void;
-  className?: string;
-  children: ReactNode;
+type PendingNavigation = {
+  cancel: () => void;
 };
 
-export function Collapse({
-  in: open,
-  duration = 0.5,
-  ease = "power3.inOut",
-  onEntered,
-  onExited,
-  className,
+function RouteTransition({
   children,
-}: CollapseProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const mounted = useRef(false);
-
-  // keep the latest callbacks without re-running the animation effect
-  const callbacks = useRef({ onEntered, onExited });
-  useEffect(() => {
-    callbacks.current = { onEntered, onExited };
-  }, [onEntered, onExited]);
+  resolvedPath,
+}: {
+  children: ReactNode;
+  resolvedPath: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const presentedPath = useRef(resolvedPath);
+  const introTween = useRef<gsap.core.Tween | null>(null);
+  const outroBuilder = useRef<OutroBuilder | null>(null);
+  const setHidden = useRef<(() => void) | null>(null);
+  const clearMotionStyles = useRef<(() => void) | null>(null);
+  const pendingNavigation = useRef<PendingNavigation | null>(null);
 
   useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
+    (_, contextSafe) => {
+      if (!contextSafe) throw new Error("useGSAP did not provide contextSafe");
 
-      // first render: show the final state, no animation (same as MUI's default)
-      if (!mounted.current) {
-        mounted.current = true;
+      const container = containerRef.current;
+      if (!container) return;
+
+      const clearStyles = contextSafe(() => {
+        gsap.set(container, {
+          clearProps: "opacity,visibility,transform,pointerEvents",
+        });
+      });
+      clearMotionStyles.current = clearStyles;
+      setHidden.current = contextSafe(() => {
+        gsap.set(container, {
+          autoAlpha: 0,
+          y: -8,
+          scale: 0.995,
+          pointerEvents: "none",
+        });
+      });
+
+      if (presentedPath.current !== resolvedPath) {
+        const finishIntro = () => {
+          presentedPath.current = resolvedPath;
+          introTween.current = null;
+          clearStyles();
+
+          const activeElement = document.activeElement;
+          if (!activeElement || activeElement === document.body || !activeElement.isConnected) {
+            const heading = container.querySelector<HTMLElement>("h1");
+            if (heading) {
+              heading.tabIndex = -1;
+              heading.focus({ preventScroll: true });
+            }
+          }
+        };
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishIntro();
+        } else {
+          gsap.set(container, { pointerEvents: "none" });
+          introTween.current = gsap.fromTo(
+            container,
+            { autoAlpha: 0, y: 14, scale: 0.99 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.3,
+              ease: "power2.out",
+              onComplete: finishIntro,
+            },
+          );
+        }
+      } else {
+        clearStyles();
+      }
+
+      outroBuilder.current = contextSafe((onComplete, onInterrupt) => {
+        introTween.current?.kill();
+        introTween.current = null;
+        gsap.set(container, { pointerEvents: "none" });
+
+        return gsap.to(container, {
+          autoAlpha: 0,
+          y: -8,
+          scale: 0.995,
+          duration: 0.3,
+          ease: "power2.in",
+          onComplete,
+          onInterrupt,
+        });
+      });
+
+      return () => {
+        pendingNavigation.current?.cancel();
+        outroBuilder.current = null;
+        setHidden.current = null;
+        clearMotionStyles.current = null;
+        introTween.current = null;
+      };
+    },
+    { scope: containerRef, dependencies: [resolvedPath], revertOnUpdate: true },
+  );
+
+  const shouldBlockFn = useCallback<ShouldBlockFn>(({ current, next, action }) => {
+    if (action === "BACK" || action === "FORWARD" || action === "GO") {
+      pendingNavigation.current?.cancel();
+      return false;
+    }
+
+    if (current.pathname === next.pathname) return false;
+    if (pendingNavigation.current) return true;
+
+    return new Promise<boolean>((resolve, reject) => {
+      const container = containerRef.current;
+      const animateOutro = outroBuilder.current;
+      if (!container || !animateOutro) {
+        resolve(false);
         return;
       }
 
-      gsap.killTweensOf(el);
-      gsap.set(el, { overflow: "hidden" });
-      const animationDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? 0
-        : duration;
+      let settled = false;
+      let timeoutId: number | undefined;
+      let tween: gsap.core.Tween | undefined;
+      let pending: PendingNavigation;
 
-      if (open) {
-        gsap.fromTo(
-          el,
-          { height: 0, autoAlpha: 0, y: 12 },
-          {
-            height: "auto",
-            autoAlpha: 1,
-            y: 0,
-            duration: animationDuration,
-            ease,
-            onComplete: () => {
-              gsap.set(el, {
-                clearProps: "height,overflow,opacity,visibility,transform",
-              });
-              callbacks.current.onEntered?.();
-            },
-          },
-        );
-      } else {
-        gsap.to(el, {
-          height: 0,
-          autoAlpha: 0,
-          y: -8,
-          duration: animationDuration,
-          ease,
-          onComplete: () => callbacks.current.onExited?.(),
-        });
+      const finish = (shouldBlock: boolean, completed: boolean) => {
+        if (settled) return;
+        settled = true;
+
+        if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+        if (pendingNavigation.current === pending) pendingNavigation.current = null;
+
+        tween?.kill();
+        if (completed) {
+          setHidden.current?.();
+        } else {
+          clearMotionStyles.current?.();
+        }
+
+        resolve(shouldBlock);
+      };
+
+      const fail = (error: unknown) => {
+        if (settled) return;
+        settled = true;
+
+        if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+        if (pendingNavigation.current === pending) pendingNavigation.current = null;
+        tween?.kill();
+        clearMotionStyles.current?.();
+        reject(error);
+      };
+
+      pending = { cancel: () => finish(true, false) };
+      pendingNavigation.current = pending;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finish(false, true);
+        return;
       }
-    },
-    { dependencies: [open] },
-  );
 
-  return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
-  );
-}
+      timeoutId = window.setTimeout(() => finish(false, true), 1000);
+      try {
+        tween = animateOutro(
+          () => finish(false, true),
+          () => finish(true, false),
+        );
+      } catch (error) {
+        fail(error);
+      }
+    });
+  }, []);
 
-/* -------------------------------------------------------------------------- */
-/*  PageTransition: collapse the old page, navigate, expand the new one       */
-/* -------------------------------------------------------------------------- */
-
-export default function PageTransition({ children }: { children: ReactNode }) {
-  // path of the page actually on screen (changes only after loaders finish)
-  const resolvedPath = useRouterState({
-    select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname,
-  });
-  const locationPath = useRouterState({
-    select: (s) => s.location.pathname,
-  });
-
-  // Hold real page changes; hash links (#shop) and search-param changes pass through.
-  const { status, proceed } = useBlocker({
-    shouldBlockFn: ({ current, next }) => current.pathname !== next.pathname,
-    withResolver: true,
+  useBlocker({
+    shouldBlockFn,
     enableBeforeUnload: false,
   });
 
-  // Scroll to top when the new route resolves.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [resolvedPath]);
+  return <div ref={containerRef}>{children}</div>;
+}
 
-  return (
-    <Collapse
-      in={status !== "blocked" && resolvedPath === locationPath}
-      duration={0.375}
-      onExited={proceed}
-    >
-      {children}
-    </Collapse>
-  );
+export default function PageTransition({ children }: { children: ReactNode }) {
+  const resolvedPath = useRouterState({
+    select: (state) => state.resolvedLocation?.pathname ?? state.location.pathname,
+  });
+
+  return <RouteTransition resolvedPath={resolvedPath}>{children}</RouteTransition>;
 }
